@@ -1,3 +1,23 @@
+# nvim-config
+
+My Neovim config: kickstart.nvim on Neovim 0.12 (`vim.pack`), set up for reviewing coding-agent
+changes beside Claude Code in tmux. Language servers for Go, TypeScript and Python, with
+format on save.
+
+## Install on a new machine
+
+```sh
+git clone git@github.com:harryosmar/nvim-config.git ~/.config/nvim   # back up any existing one first
+~/.config/nvim/install.sh
+```
+
+`install.sh` checks for Neovim 0.12+, then installs the plugins at the versions pinned in
+`nvim-pack-lock.json` and the language servers and formatters through Mason. It's safe to re-run.
+
+Updating kickstart: `git fetch upstream && git merge upstream/master`.
+
+---
+
 # kickstart.nvim
 
 ## Introduction
