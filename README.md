@@ -16,6 +16,8 @@ git clone git@github.com:harryosmar/nvim-config.git ~/.config/nvim   # back up a
 
 Updating kickstart: `git fetch upstream && git merge upstream/master`.
 
+Notes for coding agents (layout, what `install.sh` does, how to test changes) are in `CLAUDE.md`.
+
 ---
 
 # kickstart.nvim
