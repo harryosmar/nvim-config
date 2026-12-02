@@ -251,6 +251,17 @@ do
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
     callback = function() vim.hl.on_yank() end,
   })
+
+  -- Reload files a coding agent changed on disk. FocusGained fires when you switch to this tmux
+  -- pane (tmux needs `set -g focus-events on`); BufEnter/CursorHold catch the rest.
+  vim.o.autoread = true
+  vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold' }, {
+    desc = 'Reload files changed outside Neovim',
+    group = vim.api.nvim_create_augroup('agent-reload', { clear = true }),
+    callback = function()
+      if vim.fn.mode() ~= 'c' and vim.fn.getcmdwintype() == '' then vim.cmd 'checktime' end
+    end,
+  })
 end
 
 -- ============================================================
@@ -360,6 +371,12 @@ do
       changedelete = { text = '~' }, ---@diagnostic disable-line: missing-fields
     },
   }
+
+  -- Review a whole branch or an agent's uncommitted work as one diff:
+  --   :DiffviewOpen                     uncommitted changes
+  --   :DiffviewOpen origin/main...HEAD  everything this branch changed
+  --   :DiffviewClose                    back to normal
+  vim.pack.add { gh 'sindrets/diffview.nvim' }
 
   -- Useful plugin to show you pending keybinds.
   vim.pack.add { gh 'folke/which-key.nvim' }
