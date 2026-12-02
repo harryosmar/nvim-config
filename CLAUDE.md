@@ -50,4 +50,21 @@ the tool shows up in `~/.local/share/nvim/mason/packages`.
   `XDG_STATE_HOME`, `XDG_CACHE_HOME` at a temporary folder with a **short path**: Mason fails with
   `ENAMETOOLONG` under long ones.
 - After a plugin update (`:lua vim.pack.update()`), commit `nvim-pack-lock.json` with it.
-- No tokens, internal hostnames or work-specific paths in this repo.
+
+## This repo is public
+
+Anything committed is readable by anyone, including in history after it is deleted. Before every
+commit and push, make sure the change has **no secrets** (tokens, API keys, passwords, private
+keys), **no internal hostnames or IPs** (company domains, `.internal` / `.corp`, `10.x`,
+`192.168.x`, `172.16-31.x`), and **no local or work-specific paths or names** (`/Users/<name>/`,
+employer or client project names). Check the staged diff, not just the files you meant to change:
+
+```sh
+git diff --cached | grep '^+' | grep -niE \
+  'ghp_|github_pat_|glpat-|sk-[A-Za-z0-9]{10}|AKIA[0-9A-Z]{12}|xox[abp]-|PRIVATE KEY|(api[_-]?key|token|secret|passw(or)?d)\s*[:=]|/Users/|\.internal|\.corp|\b10\.[0-9]+\.[0-9]+\.[0-9]+|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.'
+```
+
+No output means clean. If something is found, take it out before committing; if it was already
+pushed, treat the secret as leaked: rotate it, then rewrite history.
+Machine-specific values (API keys for an AI plugin, work proxies) go in an untracked file, e.g.
+`lua/local.lua` listed in `.gitignore`, loaded with `pcall(require, 'local')`.
