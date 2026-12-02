@@ -12,3 +12,6 @@ spell/
 # nvim-pack-lock.json   # tracked in my config
 
 .DS_Store
+
+# machine-specific values (keys, proxies); never committed
+lua/local.lua

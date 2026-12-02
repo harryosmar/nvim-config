@@ -42,7 +42,7 @@ the tool shows up in `~/.local/share/nvim/mason/packages`.
 ## Working on this repo
 
 - Keep edits to `init.lua` small and commented, so `git merge upstream/master` (kickstart) stays
-  easy. `upstream` is kickstart; `origin` is this private repo.
+  easy. `upstream` is kickstart; `origin` is this repo (public).
 - Verify a change in a real Neovim before committing: `nvim --headless "+checkhealth" +qa` for
   errors; for an LSP or formatter, open a sample file headless and check
   `vim.lsp.get_clients({ bufnr = 0 })` attaches and a save formats it.
