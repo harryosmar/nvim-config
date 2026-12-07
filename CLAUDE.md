@@ -11,6 +11,7 @@ Used beside Claude Code in tmux, mainly to review what agents changed. Lives at 
 | `nvim-pack-lock.json` | plugin versions pinned by `vim.pack`. **Tracked on purpose**; kickstart ignores it upstream |
 | `install.sh` | bootstrap on a new machine: Neovim 0.12+ check, plugins from the lockfile, Mason tools |
 | `lua/custom/plugins/` | extra plugin specs, if any |
+| `extras/` | `tmux.conf` and `wezterm.lua`; `install.sh` symlinks them to `~/.tmux.conf` and `~/.wezterm.lua` |
 
 ## install.sh
 
@@ -22,6 +23,7 @@ Used beside Claude Code in tmux, mainly to review what agents changed. Lives at 
 2. Warns (doesn't fail) for missing `git`, `rg`, `make`, `node`, `go`.
 3. `nvim --headless -c qa`: `vim.pack` installs missing plugins at the lockfile's versions.
 4. `nvim --headless -c MasonToolsInstallSync -c qa`: language servers and formatters.
+5. Symlinks `~/.tmux.conf` and `~/.wezterm.lua` to `extras/`, moving an existing file to `<file>.bak`.
 
 Safe to re-run. When you add a language server or formatter to `init.lua`, re-run it and check
 the tool shows up in `~/.local/share/nvim/mason/packages`.

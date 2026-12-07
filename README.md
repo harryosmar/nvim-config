@@ -14,6 +14,11 @@ git clone git@github.com:harryosmar/nvim-config.git ~/.config/nvim   # back up a
 `install.sh` checks for Neovim 0.12+, then installs the plugins at the versions pinned in
 `nvim-pack-lock.json` and the language servers and formatters through Mason. It's safe to re-run.
 
+It also links `~/.tmux.conf` and `~/.wezterm.lua` to the copies in `extras/` (an existing file
+is kept as `<file>.bak`). With tmux mouse mode on, Ctrl+click opens links in WezTerm, including
+Claude Code's file links, which tmux passes through via its `hyperlinks` terminal feature.
+After changing `extras/tmux.conf`, detach and reattach tmux.
+
 Updating kickstart: `git fetch upstream && git merge upstream/master`.
 
 Notes for coding agents (layout, what `install.sh` does, how to test changes) are in `CLAUDE.md`.

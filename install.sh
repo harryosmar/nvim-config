@@ -12,10 +12,20 @@ for t in git:plugins rg:"telescope live grep" make:telescope-fzf-native node:"ts
   command -v "${t%%:*}" >/dev/null || echo "warning: ${t%%:*} not found (needed for ${t#*:})"
 done
 
-echo "1/2 plugins, at the versions pinned in nvim-pack-lock.json"
+echo "1/3 plugins, at the versions pinned in nvim-pack-lock.json"
 nvim --headless -c qa
 
-echo "2/2 language servers and formatters (Mason)"
+echo "2/3 language servers and formatters (Mason)"
 nvim --headless -c MasonToolsInstallSync -c qa
+
+echo "3/3 tmux and WezTerm config: symlinks into extras/ (an existing file is kept as <file>.bak)"
+here="$(cd "$(dirname "$0")" && pwd)"
+link() { # link <repo file> <home file>
+  [ "$(readlink "$2" || true)" = "$1" ] && return 0
+  if [ -e "$2" ] || [ -L "$2" ]; then mv "$2" "$2.bak"; fi # ponytail: overwrites an older .bak
+  ln -s "$1" "$2" && echo "  $2 -> $1"
+}
+link "$here/extras/tmux.conf" ~/.tmux.conf
+link "$here/extras/wezterm.lua" ~/.wezterm.lua
 
 echo "done. Open nvim; :checkhealth if something looks off."
